@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.trip.model.dao.ReviewDao">
+
+	<select id="select" parameterType="SearchCondition"
+		resultMap="reviewMap">
+		select *
+		from review
+		join user on review.user_uid=user.uid
+		<where>
+			<if
+				test="key!=null and (key=='board_id'||key=='user_uid') and word != null and word != ''">
+				AND ${key}=#{word}
+			</if>
+		</where>
+		order by createDateTime desc
+		limit #{itemsPerPage} offset #{offset}
+	</select>
+	
+	<select id="selectAll" parameterType="SearchCondition"
+		resultMap="reviewMap">
+		select *
+		from review
+		join user on review.user_uid=user.uid
+		<where>
+			<if
+				test="key!=null and (key=='board_id'||key=='user_uid') and word != null and word != ''">
+				AND ${key}=#{word}
+			</if>
+		</where>
+	</select>
+	
+	
+	
+	<select id="selectById" resultMap="reviewMap">
+		select *
+		from review
+		where
+		id=#{id}
+	</select>
+
+	<select id="count" parameterType="SearchCondition"
+		resultType="int">
+		select count(*)
+		from review
+		<where>
+			<if
+				test="key!=null and (key=='board_id'||key=='user_uid') and word != null and word != ''">
+				AND ${key}=#{word}
+			</if>
+		</where>
+	</select>
+
+	<insert id="insert">
+		insert into review values(null, #{userId}, #{boardId}, #{content}, now(),
+		now())
+	</insert>
+	
+	<update id="update">
+		update review set
+		content = #{content}, modifyDateTime = now()
+		where id=#{id}
+	</update>
+	
+	<delete id="delete">
+		delete from review where id = #{id}
+	</delete>
+	
+	<resultMap type="Review" id="reviewMap">
+		<id column="id" property="id" />
+		<result column="user_uid" property="userId" />
+		<result column="board_id" property="boardId" />
+		<result column="content" property="content" />
+		<result column="createDateTime" property="createDateTime" />
+		<result column="modifyDateTime" property="modifyDateTime" />
+		<result column="nickname" property="userName" />
+	</resultMap>
+</mapper>

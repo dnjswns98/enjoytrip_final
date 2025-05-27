@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.trip.model.dao.AttractionDao">
+
+	<select id="select" resultMap="attractionMap">
+		SELECT * FROM attractions
+		<where>
+			<if test="sido != 0">
+				AND area_code = #{sido}
+			</if>
+			<if test="gugun != 0">
+				AND si_gun_gu_code = #{gugun}
+			</if>
+			<if test="contentType != 0">
+				AND content_type_id = #{contentType}
+			</if>
+			<if
+				test="condition != null and condition.word != null and condition.word != ''">
+				AND title LIKE CONCAT('%', #{condition.word}, '%')
+			</if>
+		</where>
+		ORDER BY REGEXP_REPLACE(title, '[^a-zA-Z0-9가-힣]', '')
+	</select>
+	<select id="search" resultMap="attractionMap">
+		SELECT * FROM attractions
+		<where>
+			<if test="sido != 0">
+				AND area_code = #{sido}
+			</if>
+			<if test="gugun != 0">
+				AND si_gun_gu_code = #{gugun}
+			</if>
+			<if test="contentType != 0">
+				AND content_type_id = #{contentType}
+			</if>
+			<if
+				test="condition != null and condition.word != null and condition.word != ''">
+				AND title LIKE CONCAT('%', #{condition.word}, '%')
+			</if>
+		</where>
+		ORDER BY REGEXP_REPLACE(title, '[^a-zA-Z0-9가-힣]', '')
+		LIMIT
+		#{condition.itemsPerPage} OFFSET #{condition.offset}
+	</select>
+
+	<select id="count" parameterType="map" resultType="int">
+		SELECT COUNT(*) FROM attractions
+		<where>
+			<if test="sido != 0">
+				AND area_code = #{sido}
+			</if>
+			<if test="gugun != 0">
+				AND si_gun_gu_code = #{gugun}
+			</if>
+			<if test="contentType != 0">
+				AND content_type_id = #{contentType}
+			</if>
+			<if
+				test="condition != null and condition.word != null and condition.word != ''">
+				AND title LIKE CONCAT('%', #{condition.word}, '%')
+			</if>
+		</where>
+	</select>
+
+	<select id="selectDetail" resultMap="attractionMap">
+		select * from attractions
+		where no = #{no}
+	</select>
+
+	<insert id="insert">
+		insert into attractions values(null, #{contentId},
+		#{title}, #{contentTypeId},
+		#{areaCode}, #{siGunGuCode},
+		#{firstImage1}, #{firstImage2}, #{mapLevel},
+		#{latitude}, #{longitude},
+		#{tel}, #{addr1}, #{addr2},
+		#{homepage}, #{overview}, #{isHotPlace})
+	</insert>
+
+	<update id="update">
+		update attractions set
+		content_id=#{contentId},
+		title=#{title}, content_type_id=#{contentTypeId},
+		area_code=#{areaCode},
+		si_gun_gu_code=#{siGunGuCode},
+		first_image1=#{firstImage1}, first_image2=#{firstImage2},
+		map_level=#{mapLevel}, latitude=#{latitude}, longitude=#{longitude},
+		tel=#{tel},
+		addr1=#{addr1}, addr2=#{addr2}, homepage=#{homepage},
+		overview=#{overview},
+		ishotplace=#{isHotPlace}
+		where no=#{no}
+	</update>
+
+	<delete id="delete">
+		delete from attractions where no=#{no}
+	</delete>
+	<select id="getFemaleCount" resultType="int">
+		select count(*) from user
+		where uid in(select distinct user_uid from plan
+		where id in(select
+		plan_id from path where attractions_no = #{no}))
+		and gender = 1
+	</select>
+
+	<select id="getMaleCount" resultType="int">
+		select count(*) from user
+		where uid in(select distinct user_uid from plan
+		where id in(select
+		plan_id from path where attractions_no = #{no}))
+		and gender = 0
+	</select>
+
+	<resultMap type="Attraction" id="attractionMap">
+		<id column="no" property="no" />
+		<result column="content_id" property="contentId" />
+		<result column="title" property="title" />
+		<result column="content_type_id" property="contentTypeId" />
+		<result column="area_code" property="areaCode" />
+		<result column="si_gun_gu_code" property="siGunGuCode" />
+		<result column="first_image1" property="firstImage1" />
+		<result column="first_image2" property="firstImage2" />
+		<result column="map_level" property="mapLevel" />
+		<result column="latitude" property="latitude" />
+		<result column="longitude" property="longitude" />
+		<result column="tel" property="tel" />
+		<result column="addr1" property="addr1" />
+		<result column="addr2" property="addr2" />
+		<result column="homepage" property="homepage" />
+		<result column="overview" property="overview" />
+		<result column="ishotplace" property="isHotPlace" />
+	</resultMap>
+</mapper>

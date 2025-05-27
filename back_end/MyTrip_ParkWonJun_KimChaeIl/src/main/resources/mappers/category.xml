@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.trip.model.dao.CategoryDao">
+
+	<insert id="insert">
+		insert into category values(null, #{name})
+	</insert>
+	
+	<update id="update">
+		update category set name=#{name} where id=#{id}
+	</update>
+	
+	<delete id="delete">
+		delete from category where id=#{id}
+	</delete>
+	
+	<select id="select" resultType="Category">
+		select * from category
+	</select>
+	
+</mapper>

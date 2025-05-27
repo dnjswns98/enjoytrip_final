@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.trip.model.dao.ContentTypeDao">
+
+	<select id="select" resultMap="contentTypeMap">
+		select * from contenttypes
+	</select>
+	<resultMap type="ContentType" id="contentTypeMap">
+		<id column="content_type_id" property="contentTypeId" />
+		<result column="content_type_name" property="contentTypeName" />
+	</resultMap>
+</mapper>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.trip.model.dao.PathDao">
+
+<insert id="insert">
+	insert into path values(null, #{planId}, #{order}, #{attractionsNo},#{attractionsTitle},#{desc})
+</insert>
+
+<select id="select" resultMap="pathMap">
+	select * from path where plan_id = #{planId} order by `order`;
+</select>
+
+<delete id="deleteByPlan">
+	delete from path where plan_id=#{planId};
+</delete>
+
+<resultMap type="Path" id="pathMap">
+	<id column="id" property="id"/>
+	<result column="plan_id" property="planId"/>
+	<result column="order" property="order"/>
+	<result column="attractions_no" property="attractionsNo"/>
+	<result column="attractions_title" property="attractionsTitle"/>
+	<result column="desc" property="desc"/>
+</resultMap>
+</mapper>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.trip.model.dao.PlanDao">
+
+<insert id="insert">
+	insert into plan values(null, #{userUid}, "새 계획", now(), now(), "새 계획")
+</insert>
+
+<select id="select" resultMap="planMap">
+	select * from plan where user_uid = (select uid from user where email = #{email})
+</select>
+
+<select id="selectByUid" resultMap="planMap">
+	select * from plan where user_uid = #{uid}
+</select>
+
+<select id="selectLatest" resultMap="planMap">
+	select * from plan where user_uid = #{uid} order by createDateTime desc, id desc limit 1
+</select>
+
+<select id="selectDetail" resultMap="planMap">
+	select * from plan where id=#{id}
+</select>
+
+<update id="update">
+	update plan set `desc`=#{desc}, title=#{title}, modifyDateTime=now() where id=#{id}
+</update>
+
+<delete id="delete">
+	delete from plan where id=#{id}
+</delete>
+
+<delete id="deleteByUid">
+	delete form plan where user_uid=#{uid}
+</delete>
+
+<resultMap type="Plan" id="planMap">
+	<id column="id" property="id"/>
+	<result column="user_uid" property="userUid"/>
+	<result column="desc" property="desc"/>
+	<result column="createDateTime" property="createDateTime"/>
+	<result column="modifyDateTime" property="modifyDateTime"/>
+	<result column="title" property="title"/>
+</resultMap>
+
+</mapper>

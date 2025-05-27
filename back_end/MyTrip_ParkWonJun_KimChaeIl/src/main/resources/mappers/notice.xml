@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.trip.model.dao.NoticeDao">
+
+	<insert id="insert">
+		insert into notice values(null, #{title}, #{content},
+		now(), now())
+	</insert>
+
+	<update id="update">
+		update notice set
+		title=#{title}, content=#{content},
+		modifyDateTime=now()
+		where id=#{id}
+	</update>
+
+	<delete id="delete">
+		delete from notice
+		where id=#{id}
+	</delete>
+
+	<select id="select" resultType="Notice"
+		parameterType="SearchCondition">
+		SELECT * FROM notice
+		<where>
+			<if
+				test="key != null and key == 'title' and word != null and word != ''">
+				title LIKE CONCAT('%', #{word}, '%')
+			</if>
+		</where>
+		ORDER BY createDateTime DESC
+		LIMIT #{itemsPerPage} OFFSET #{offset}
+	</select>
+
+
+	<select id="count" resultType="int"
+		parameterType="SearchCondition">
+		SELECT COUNT(*) FROM notice
+		<where>
+			<if
+				test="key != null and key == 'title' and word != null and word != ''">
+				title LIKE CONCAT('%', #{word}, '%')
+			</if>
+		</where>
+	</select>
+
+
+	<select id="selectDetail" resultType="Notice">
+		select * from notice where
+		id=#{id}
+	</select>
+
+</mapper>

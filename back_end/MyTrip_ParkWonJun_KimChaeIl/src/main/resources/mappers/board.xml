@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.trip.model.dao.BoardDao">
+	<insert id="insert" useGeneratedKeys="true" keyProperty="id">
+		insert into board (user_uid, title, content, createDateTime, modifyDateTime,
+		category_id)
+		values(#{userId}, #{title}, #{content}, now(), now(),#{categoryId})
+	</insert>
+
+	<update id="update">
+		update board set
+		title=#{title}, content=#{content}, modifyDateTime=now(), category_id=#{categoryId}
+		where id=#{id}
+	</update>
+
+	<delete id="delete">
+		delete from board
+		where id=#{id}
+	</delete>
+
+	<delete id="deleteByUid">
+		delete from board where user_uid=#{uid}
+	</delete>
+
+	<select id="selectDetail" resultMap="boardMap">
+		select * from board join user where id=#{id} and board.user_uid = user.uid;
+	</select>
+
+	<select id="select" parameterType="map" resultMap="boardMap">
+		SELECT *
+		FROM board
+		JOIN user ON board.user_uid = user.uid
+		<where>
+			<if test="categoryId != null">
+				board.category_id = #{categoryId}
+			</if>
+			<if
+				test="condition != null and condition.key == 'title' and condition.word != null and condition.word != ''">
+				AND board.title LIKE CONCAT('%', #{condition.word}, '%')
+			</if>
+			<if
+				test="condition != null and condition.key == 'userName' and condition.word != null and condition.word != ''">
+				AND user.name LIKE CONCAT('%', #{condition.word}, '%')
+			</if>
+		</where>
+		ORDER BY board.createDateTime DESC
+		LIMIT #{condition.itemsPerPage} OFFSET #{condition.offset}
+	</select>
+
+	<select id="count" parameterType="map" resultType="int">
+		SELECT COUNT(*)
+		FROM board
+		JOIN user ON board.user_uid = user.uid
+		<where>
+			<if test="categoryId != null">
+				board.category_id = #{categoryId}
+			</if>
+			<if
+				test="condition != null and condition.key == 'title' and condition.word != null and condition.word != ''">
+				AND board.title LIKE CONCAT('%', #{condition.word}, '%')
+			</if>
+			<if
+				test="condition != null and condition.key == 'userName' and condition.word != null and condition.word != ''">
+				AND user.name LIKE CONCAT('%', #{condition.word}, '%')
+			</if>
+		</where>
+	</select>
+
+	<select id="selectByUid" resultMap="boardMap">
+		select *
+		from board
+		where user_uid = #{uid}
+		order by createDateTime desc
+		limit 6
+	</select>
+
+	<resultMap type="Board" id="boardMap">
+		<id column="id" property="id" />
+		<result column="user_uid" property="userId" />
+		<result column="title" property="title" />
+		<result column="content" property="content" />
+		<result column="createDateTime" property="createDateTime" />
+		<result column="modifyDateTime" property="modifyDateTime" />
+		<result column="nickname" property="userName" />
+		<result column="category_id" property="categoryId" />
+	</resultMap>
+</mapper>
