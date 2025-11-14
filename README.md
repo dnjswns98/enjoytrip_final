@@ -22,7 +22,3 @@
 
 ![image](img/boardclassdiagram.png)
 ![image](img/planclassdiagram.png)
-
-### 화면 설계서
-
-캡쳐 찍자
